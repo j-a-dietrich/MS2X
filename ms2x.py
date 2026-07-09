@@ -74,7 +74,7 @@ class MS2X:
     # Public API
     # -----------------------------------------------------
 
-    def extract_info(self, spec):
+    def extract_info(self, spec, charge=1):
         """
         Extract:
         - molecular formula
@@ -87,7 +87,7 @@ class MS2X:
         peaks = spec.peaks.mz
 
         frag_formulas = [
-            self._get_fragment_formula(mz, formula)
+            self._get_fragment_formula(mz, formula, charge=charge)
             for mz in peaks
         ]
 
@@ -119,12 +119,13 @@ class MS2X:
         self,
         frag_mz,
         mol_formula,
+        charge=1
     ):
 
         df = (
             self.ff.find_formulae(
                 frag_mz,
-                charge=1,
+                charge=charge,
                 error_ppm=50,
                 filter_rdbe=(0, 20),
                 max_counts=mol_formula,
@@ -485,14 +486,15 @@ class MS2X:
     # Pipeline
     # -----------------------------------------------------
 
-    def approximate_substructure(self, spec):
+    def approximate_substructure(self, spec, charge=1):
 
         results = []
         formulas = []
+        complexities = []
 
         self._score_cache = set()
 
-        info = self.extract_info(spec)
+        info = self.extract_info(spec, charge=charge)
 
         mol = info["mol"]
         mol_formula = info["formula"]
@@ -538,11 +540,12 @@ class MS2X:
             if best is not None:
                 results.append(best)
                 formulas.append(f)
+                complexities.append(best_score)
 
-        return results, formulas
+        return results, formulas, complexities
     
 
-    def approximate_substructure_by_fragments(self, fragments, smiles):
+    def approximate_substructure_by_fragments(self, fragments, smiles, charge=1):
 
         results = []
         formulas = []
@@ -552,9 +555,11 @@ class MS2X:
 
         mol = Chem.MolFromSmiles(smiles)
         mol_formula = rdMolDescriptors.CalcMolFormula(mol)
-        frag_formulas = [self._get_fragment_formula(frag_mz, mol_formula) for frag_mz in fragments]
-
+        frag_formulas = [self._get_fragment_formula(frag_mz, mol_formula, charge=charge) for frag_mz in fragments]
+        
         for f in frag_formulas:
+            if not f:
+                continue
 
             substructure = self.check_predefined_substructures(mol, f)
             if substructure:
