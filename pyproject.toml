@@ -15,3 +15,5 @@ dependencies = [
     "find-mfs",
 ]
 
+[tool.setuptools]
+py_modules = ["ms2x", "adapted_bertz"]
