@@ -16,4 +16,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-py_modules = ["ms2x", "adapted_bertz"]
+py_modules = ["ms2x", "adapted_BertzCT"]
