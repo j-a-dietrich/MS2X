@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ms2x"
-version = "0.1.1"
+version = "1.0.0"
 requires-python = ">=3.10"
 
 dependencies = [
@@ -11,9 +15,3 @@ dependencies = [
     "find-mfs",
 ]
 
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-include = ["ms2x*"]
