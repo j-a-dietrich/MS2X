@@ -10,7 +10,7 @@
 
 ## 🛠 Installation
 ```
-conda create -n ms2x python=3.10
+conda create -n ms2x python=3.11
 conda activate ms2x
 
 git clone https://github.com/j-a-dietrich/MS2X.git
@@ -19,23 +19,27 @@ pip install -e .
 ```
 
 ## 🚀 Quickstart
-**Spectra based**
-```
+**Spectra based** (the spectrum metadata needs a `smiles`)
+```python
 from matchms.importing import load_from_mgf
 from ms2x import MS2X
 
 ms2x = MS2X()
-for spec in load_from_mgf(test_spectra.mgf):
-    substructures, subformulas = ms2x.approximate_substructures(spec, charge=1) 
+for spec in load_from_mgf("test_spectra.mgf"):
+    substructures, subformulas, complexities = ms2x.approximate_substructure(spec, charge=1)
 ```
 
 **Fragment based**
-```
+```python
 from ms2x import MS2X
 
 ms2x = MS2X()
-substructures, subformulas = ms2x.approximate_substructures_by_fragments([151.0309], "CC(C)(C)C(CCC1=CC=C(C=C1)Cl)(CN2C=NC=N2)O", charge=1) 
+substructures, subformulas = ms2x.approximate_substructure_by_fragments(
+    [151.0309], "CC(C)(C)C(CCC1=CC=C(C=C1)Cl)(CN2C=NC=N2)O", charge=1
+)
 ```
+
+Substructures are RDKit `Mol` objects (use `Chem.MolToSmiles` to get SMILES). Fragments without a valid subformula are skipped, so the output lists can be shorter than the input.
 
 *see more in demo.ipynb*
 

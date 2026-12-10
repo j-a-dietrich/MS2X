@@ -5,7 +5,7 @@ from rdkit import Chem
 from rdkit.Chem import MACCSkeys
 from rdkit.Chem import rdMolDescriptors
 #from rdkit.Chem.GraphDescriptors import BertzCT
-from adapted_BertzCT import BertzCT
+from .adapted_BertzCT import BertzCT
 from rdkit.Chem.rdmolfiles import CanonicalRankAtoms
 
 from find_mfs import FormulaFinder

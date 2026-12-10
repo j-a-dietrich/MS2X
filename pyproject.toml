@@ -1,19 +1,21 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ms2x"
 version = "1.0.0"
+description = "MS2 eXplained: substructure annotation of MS/MS fragments for a known structure"
+readme = "README.md"
 requires-python = ">=3.10"
-
 dependencies = [
-    "matchms>=0.26,<0.34",
-    "numpy>=2.0",
-    "rdkit>=2024.3.5,<2025.0.0",
-    "tqdm>=4.65.0",
     "find-mfs",
+    "matchms>=0.27",
+    "numpy>=1.26",
+    "rdkit>=2024.3.5",
+    "tqdm>=4.65",
 ]
 
-[tool.setuptools]
-py-modules = ["ms2x", "adapted_BertzCT"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ms2x*"]

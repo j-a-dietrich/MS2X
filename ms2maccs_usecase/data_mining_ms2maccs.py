@@ -12,7 +12,7 @@ import numpy as np
 from rdkit import Chem
 
 import ms2x
-from adapted_BertzCT import BertzCT
+from ms2x.adapted_BertzCT import BertzCT
 ms = ms2x.MS2X()
 
 from rdkit import RDLogger
